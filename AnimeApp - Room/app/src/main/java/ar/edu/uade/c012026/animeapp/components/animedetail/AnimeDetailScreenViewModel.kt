@@ -8,12 +8,15 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import ar.edu.uade.c012026.animeapp.data.AnimeRepository
 import ar.edu.uade.c012026.animeapp.domain.IAnimeRepository
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import okio.IOException
+import javax.inject.Inject
 
-class AnimeDetailScreenViewModel(
-    private val animeRepository: IAnimeRepository = AnimeRepository()
+@HiltViewModel
+class AnimeDetailScreenViewModel @Inject constructor(
+    private val animeRepository: IAnimeRepository
 ): ViewModel() {
     var uiState by mutableStateOf(AnimeDetailScreenState())
         private set

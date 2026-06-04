@@ -11,12 +11,16 @@ import ar.edu.uade.c012026.animeapp.data.AnimeResult
 import ar.edu.uade.c012026.animeapp.domain.IAnimeRepository
 import com.google.firebase.auth.FirebaseAuth
 import com.google.gson.Gson
+import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import okio.IOException
+import javax.inject.Inject
 
-class AnimeListScreenViewModel(
-    private val animeRepository: IAnimeRepository = AnimeRepository()
+@HiltViewModel
+class AnimeListScreenViewModel @Inject constructor(
+    private val animeRepository: IAnimeRepository,
+    private val firebaseAuth: FirebaseAuth
 ) : ViewModel() {
     var uiState by mutableStateOf(AnimeListScreenState())
         private set
@@ -44,7 +48,7 @@ class AnimeListScreenViewModel(
     }
 
     fun getUser(){
-        uiState = uiState.copy(userName = FirebaseAuth.getInstance().currentUser?.displayName ?: "Default User")
+        uiState = uiState.copy(userName = firebaseAuth.currentUser?.displayName ?: "Default User")
     }
 
 }

@@ -15,6 +15,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
 import ar.edu.uade.c012026.animeapp.components.Screen
@@ -23,7 +24,7 @@ import ar.edu.uade.c012026.animeapp.components.commons.AnimeUIList
 @Composable
 fun AnimeListScreen(
     modifier: Modifier = Modifier,
-    vm: AnimeListScreenViewModel = viewModel(),
+    vm: AnimeListScreenViewModel = hiltViewModel(),
     navController: NavHostController,
     onLogoutClick: () -> Unit
 ) {

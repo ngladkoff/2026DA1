@@ -6,6 +6,7 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.viewmodel.compose.viewModel
 import ar.edu.uade.c012026.animeapp.components.commons.AnimeUiItemDetail
 
@@ -13,7 +14,7 @@ import ar.edu.uade.c012026.animeapp.components.commons.AnimeUiItemDetail
 fun AnimeDetailScreen(
     animeId: Int,
     modifier: Modifier = Modifier,
-    vm: AnimeDetailScreenViewModel = viewModel()
+    vm: AnimeDetailScreenViewModel = hiltViewModel()
 )
 {
     vm.setAnimeId(animeId)
